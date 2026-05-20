@@ -1,0 +1,98 @@
+@startuml
+' Levels, map, and tiles
+left to right direction
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+
+title Level, Map, and Tile System
+
+class LevelManager {
+  -levelConfigs: Map<Integer, LevelConfig>
+  -currentLevel: int
+  -currentMap: GameMap
+  +loadLevel(level: int): void
+  +loadNextLevel(): void
+  +resetCurrentLevel(): void
+  +hasNextLevel(): boolean
+  +getSpawnPoint(): Point
+  +getEnemySpawns(): List<EnemySpawn>
+}
+
+class LevelConfig {
+  -mainLayerPath: String
+  -decorationLayerPath: String
+  -woodLayerPath: String
+  -ropeLayerPath: String
+  -spikeLayerPath: String
+  -flagLayerPath: String
+  -breakableLayerPath: String
+  -chestLayerPath: String
+  -rampConfig: RampConfig
+}
+
+class RampConfig {
+  -rampLeftIds: Set<Integer>
+  -rampRightIds: Set<Integer>
+  +isRamp(id: int): boolean
+  +isRampLeft(id: int): boolean
+  +isRampRight(id: int): boolean
+}
+
+class GameMap {
+  -mainLayer: int[][]
+  -decorationLayer: int[][]
+  -woodLayer: int[][]
+  -ropeLayer: int[][]
+  -spikeLayer: int[][]
+  -flagLayer: int[][]
+  -breakableLayer: int[][]
+  -chestLayer: int[][]
+  +Draw(g: Graphics, cameraX: int, screenWidth: int): void
+  +isSolidTile(x: int, y: int): boolean
+  +collectAt(...): void
+}
+
+class MapLoader {
+  +loadMap(path: String): int[][]
+  -parseRow(line: String): int[]
+  -parseTileId(token: String): int
+}
+
+class ObjectLayer {
+  -layer: int[][]
+  -image: BufferedImage
+  -targetTileIds: int[]
+  +Draw(g: Graphics, cameraX: int): void
+}
+
+class Tile {
+  {static} +tiles: Tile[]
+  {static} +TILE_WIDTH: int
+  {static} +TILE_HEIGHT: int
+  #image: BufferedImage
+  #id: int
+  +InitTiles(): void
+  +Draw(g: Graphics, x: int, y: int): void
+  +IsSolid(): boolean
+  +isCollectible(): boolean
+  +doesDamage(): boolean
+}
+
+class GroundTile
+class CollectibleTile
+class DamageTile
+class EnemySpawn
+
+LevelManager *-- LevelConfig
+LevelManager *-- GameMap
+LevelManager --> EnemySpawn
+LevelConfig *-- RampConfig
+GameMap --> MapLoader
+GameMap *-- ObjectLayer
+GameMap --> Tile
+GameMap --> RampConfig
+Tile <|-- GroundTile
+Tile <|-- CollectibleTile
+Tile <|-- DamageTile
+
+@enduml

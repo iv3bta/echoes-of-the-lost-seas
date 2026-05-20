@@ -1,0 +1,108 @@
+@startuml Main diagram - project architecture
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+
+title Main Architecture - PaooGame
+
+package "core" {
+  class Game
+  enum GameState
+  interface State
+  abstract class AbstractState
+  class PlayingState
+}
+
+package "window" {
+  class GameWindow
+}
+
+package "input" {
+  class KeyManager
+  class MouseManager
+}
+
+package "level / map / tile" {
+  class LevelManager
+  class LevelConfig
+  class GameMap
+  class MapLoader
+  class ObjectLayer
+  class Tile
+}
+
+package "entities" {
+  abstract class Entity
+  abstract class LivingEntity
+  class Player
+  abstract class Enemy
+  class NpcManager
+}
+
+package "ui" {
+  class HUD
+  class MenuButton
+  class PauseMenu
+  class GameOverMenu
+  class LevelCompleteMenu
+  class LevelSelectMenu
+  class OptionsMenu
+}
+
+package "graphics / assets" {
+  class Assets
+  class ImageLoader
+  class SpriteSheet
+}
+
+package "audio" {
+  class AudioManager
+}
+
+package "database" {
+  class DatabaseManager
+  class SaveGameDAO
+  class SaveGame
+}
+
+Game *-- GameWindow
+Game *-- KeyManager
+Game *-- MouseManager
+Game *-- AudioManager
+Game *-- LevelManager
+Game *-- Player
+Game *-- HUD
+Game --> GameState
+Game --> State
+
+State <|.. AbstractState
+AbstractState <|-- PlayingState
+
+LevelManager *-- GameMap
+LevelManager *-- LevelConfig
+GameMap --> Tile
+GameMap --> MapLoader
+GameMap *-- ObjectLayer
+
+Entity <|-- LivingEntity
+LivingEntity <|-- Player
+LivingEntity <|-- Enemy
+PlayingState --> Player
+PlayingState --> Enemy
+PlayingState --> NpcManager
+PlayingState --> GameMap
+
+HUD --> Player
+MenuButton <-- PauseMenu
+MenuButton <-- GameOverMenu
+MenuButton <-- LevelCompleteMenu
+MenuButton <-- LevelSelectMenu
+MenuButton <-- OptionsMenu
+
+Assets --> ImageLoader
+Assets --> SpriteSheet
+SaveGameDAO --> DatabaseManager
+SaveGameDAO --> SaveGame
+
+@enduml

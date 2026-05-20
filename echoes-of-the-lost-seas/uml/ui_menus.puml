@@ -1,0 +1,92 @@
+@startuml
+' UI and menus
+left to right direction
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+
+title UI, Menus, and HUD
+
+class MenuButton {
+  -x: int
+  -y: int
+  -width: int
+  -height: int
+  -hovered: boolean
+  -clicked: boolean
+  +update(mouseManager: MouseManager, singleClick: boolean): void
+  +draw(g: Graphics): void
+  +isClicked(): boolean
+}
+
+class PauseMenu {
+  -resumeButton: MenuButton
+  -replayButton: MenuButton
+  -saveButton: MenuButton
+  -homeButton: MenuButton
+  +update(mouseManager: MouseManager, singleClick: boolean): void
+  +draw(g: Graphics): void
+}
+
+class GameOverMenu {
+  -replayButton: MenuButton
+  -homeButton: MenuButton
+  +update(mouseManager: MouseManager, singleClick: boolean): void
+  +draw(g: Graphics): void
+}
+
+class LevelCompleteMenu {
+  -nextButton: MenuButton
+  +setResults(remainingSeconds: int, score: int): void
+  +update(mouseManager: MouseManager, singleClick: boolean, w: int, h: int): void
+  +draw(g: Graphics, w: int, h: int): void
+}
+
+class LevelSelectMenu {
+  -level1Button: MenuButton
+  -level2Button: MenuButton
+  -level3Button: MenuButton
+  -level4Button: MenuButton
+  -backButton: MenuButton
+  +update(mouseManager: MouseManager, singleClick: boolean): void
+  +draw(g: Graphics, wnd: GameWindow): void
+}
+
+class OptionsMenu {
+  -musicEnabled: boolean
+  -soundEnabled: boolean
+  +update(mouseManager: MouseManager, keyManager: KeyManager, audioManager: AudioManager): GameState
+  +draw(g: Graphics): void
+}
+
+class HUD {
+  +draw(g: Graphics, player: Player, currentLevel: int, remainingSeconds: int, key: boolean): void
+  +drawBossBar(g: Graphics, boss: SpiritBoss, screenWidth: int): void
+}
+
+class MouseManager
+class KeyManager
+class AudioManager
+class GameWindow
+class GameState
+class Player
+class SpiritBoss
+
+PauseMenu *-- MenuButton
+GameOverMenu *-- MenuButton
+LevelCompleteMenu *-- MenuButton
+LevelSelectMenu *-- MenuButton
+OptionsMenu --> MenuButton
+
+PauseMenu --> MouseManager
+GameOverMenu --> MouseManager
+LevelCompleteMenu --> MouseManager
+LevelSelectMenu --> MouseManager
+OptionsMenu --> MouseManager
+OptionsMenu --> KeyManager
+OptionsMenu --> AudioManager
+OptionsMenu --> GameState
+LevelSelectMenu --> GameWindow
+HUD --> Player
+HUD --> SpiritBoss
+
+@enduml

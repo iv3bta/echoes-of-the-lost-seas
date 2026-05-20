@@ -1,0 +1,38 @@
+# Temporary files
+.~lock.*#
+*~
+*.tmp
+*.temp
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE settings
+.idea/
+.vscode/
+*.iml
+
+# Java compiled files
+*.class
+
+# Build output
+out/
+build/
+target/
+bin/
+
+# Local database/save files
+game_save.db
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
+
+# Archives / exported backups
+*.zip
+*.rar
+*.7z

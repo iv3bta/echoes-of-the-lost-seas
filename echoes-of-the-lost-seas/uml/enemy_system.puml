@@ -1,0 +1,109 @@
+@startuml
+' Enemy system
+left to right direction
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+
+title Enemy System
+
+abstract class Enemy {
+  #game: Game
+  #alive: boolean
+  #facingRight: boolean
+  #damageCooldown: int
+  +tick(): void
+  +render(g: Graphics, cameraX: int): void
+  +die(): void
+  +isAlive(): boolean
+}
+
+class EnemyFactory {
+  +createEnemy(game: Game, spawn: EnemySpawn): Enemy
+}
+
+class EnemySpawn {
+  -type: EnemyType
+  -x: float
+  -y: float
+  +getType(): EnemyType
+  +getX(): float
+  +getY(): float
+}
+
+enum EnemyType {
+  PATROL
+  FIRE_MONSTER
+  FROZEN_GUARDIAN
+  YETI
+  SPIRIT_BOSS
+}
+
+class PatrolEnemy
+
+class FireMonster {
+  -animator: FireMonsterAnimator
+  -fireballs: List<FireballProjectile>
+  +tick(): void
+  +render(g: Graphics, cameraX: int): void
+}
+class FireMonsterAnimator
+class FireballProjectile
+
+class FrozenGuardian {
+  -animator: FrozenGuardianAnimator
+  +tick(): void
+  +render(g: Graphics, cameraX: int): void
+}
+class FrozenGuardianAnimator
+
+class Yeti {
+  -animator: YetiAnimator
+  +tick(): void
+  +render(g: Graphics, cameraX: int): void
+}
+class YetiAnimator
+
+class SpiritBoss {
+  -animator: SpiritBossAnimator
+  -state: SpiritBossState
+  -projectiles: List<SpiritBossProjectile>
+  +tick(): void
+  +render(g: Graphics, cameraX: int): void
+}
+class SpiritBossAnimator
+class SpiritBossFightController
+class SpiritBossProjectile
+
+enum SpiritBossState {
+  IDLE
+  ATTACKING
+  HURT
+  DYING
+}
+
+Enemy <|-- PatrolEnemy
+Enemy <|-- FireMonster
+Enemy <|-- FrozenGuardian
+Enemy <|-- Yeti
+Enemy <|-- SpiritBoss
+
+EnemyFactory --> EnemySpawn
+EnemyFactory --> EnemyType
+EnemyFactory --> Enemy : creates
+EnemySpawn --> EnemyType
+
+FireMonster *-- FireMonsterAnimator
+FireMonster *-- FireballProjectile
+FrozenGuardian *-- FrozenGuardianAnimator
+Yeti *-- YetiAnimator
+SpiritBoss *-- SpiritBossAnimator
+SpiritBoss *-- SpiritBossProjectile
+SpiritBoss --> SpiritBossState
+SpiritBossFightController --> SpiritBoss
+SpiritBossFightController --> Player
+
+FireballProjectile --> Player : collision / damage
+SpiritBossProjectile --> Player : collision / damage
+Enemy --> Game
+
+@enduml

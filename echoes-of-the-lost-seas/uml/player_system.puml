@@ -1,0 +1,84 @@
+@startuml
+' Player system
+left to right direction
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+
+title Player System
+
+class Player {
+  -game: Game
+  -animator: PlayerAnimator
+  -inventory: PlayerInventory
+  -soundController: PlayerSoundController
+  -boundaryHandler: PlayerBoundaryHandler
+  -facingRight: boolean
+  -attacking: boolean
+  -lives: int
+  +tick(): void
+  +render(g: Graphics): void
+  +attack(): void
+  +hurt(damage: int): void
+  +die(): void
+}
+
+class PlayerAnimator {
+  -currentAnimation: BufferedImage[]
+  -animTick: int
+  -animIndex: int
+  +update(...): void
+  +getCurrentFrame(): BufferedImage
+}
+
+class PlayerInventory {
+  -woodCount: int
+  -ropeCount: int
+  -level3KeyCollected: boolean
+  +addWood(): void
+  +addRope(): void
+  +collectLevel3Key(): void
+}
+
+class PlayerSoundController {
+  -audioManager: AudioManager
+  +playJump(): void
+  +playAttack(): void
+  +playDeath(): void
+  +playStep(): void
+}
+
+class PlayerBoundaryHandler {
+  +handleBounds(player: Player, map: GameMap): void
+}
+
+class Camera {
+  -x: float
+  -shakeDuration: int
+  -shakeTimer: int
+  +follow(player: Player, map: GameMap, windowWidth: int): void
+  +startShake(duration: int, intensity: int): void
+}
+
+class HUD {
+  +draw(g: Graphics, player: Player, currentLevel: int, remainingSeconds: int, key: boolean): void
+  +drawBossBar(g: Graphics, boss: SpiritBoss, screenWidth: int): void
+}
+
+class AudioManager
+class Game
+class GameMap
+class SpiritBoss
+
+Player *-- PlayerAnimator
+Player *-- PlayerInventory
+Player *-- PlayerSoundController
+Player *-- PlayerBoundaryHandler
+Player --> Game
+PlayerBoundaryHandler --> GameMap
+Camera --> Player
+Camera --> GameMap
+HUD --> Player
+HUD --> SpiritBoss
+PlayerSoundController --> AudioManager
+
+@enduml

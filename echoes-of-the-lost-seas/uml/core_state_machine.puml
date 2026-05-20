@@ -1,0 +1,102 @@
+@startuml
+' Core + State Machine
+left to right direction
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+
+title Core and State Machine
+
+class Main {
+  +main(args: String[]): void
+}
+
+class Game {
+  +keyManager: KeyManager
+  +mouseManager: MouseManager
+  +audioManager: AudioManager
+  +Game(title, width, height)
+  -InitGame(): void
+  -initStates(): void
+  +setGameState(newState: GameState): void
+  +startLevel(level: int): void
+  +saveGame(): void
+  +loadGame(): void
+  +run(): void
+  +tick(): void
+  +draw(): void
+}
+
+interface State {
+  +update(): void
+  +draw(g: Graphics): void
+  +onEnter(): void
+}
+
+abstract class AbstractState {
+  #game: Game
+  #AbstractState(game: Game)
+}
+
+abstract class OverlayState {
+  #drawBlurredGameplay(g: Graphics, alpha: float): void
+}
+
+class MainMenuState
+class LevelSelectState
+class OptionsState
+class StoryState
+class PlayingState {
+  +update(): void
+  +draw(g: Graphics): void
+  -updateAttackInteractions(): void
+  -updateEnemies(): void
+  -updateCamera(): void
+}
+class PauseState
+class LevelCompleteState
+class GameOverState
+class StoryCatalog
+
+enum GameState {
+  MAIN_MENU
+  LEVEL_SELECT
+  OPTIONS
+  STORY
+  PLAYING
+  PAUSED
+  LEVEL_COMPLETE
+  GAME_OVER
+}
+
+Main --> Game : starts
+Game ..|> Runnable
+Game --> GameState : current state
+Game *-- State : active states
+Game --> StoryCatalog
+
+State <|.. AbstractState
+AbstractState <|-- MainMenuState
+AbstractState <|-- LevelSelectState
+AbstractState <|-- OptionsState
+AbstractState <|-- StoryState
+AbstractState <|-- PlayingState
+AbstractState <|-- OverlayState
+OverlayState <|-- PauseState
+OverlayState <|-- LevelCompleteState
+OverlayState <|-- GameOverState
+
+Game --> MainMenuState
+Game --> LevelSelectState
+Game --> OptionsState
+Game --> StoryState
+Game --> PlayingState
+Game --> PauseState
+Game --> LevelCompleteState
+Game --> GameOverState
+
+PlayingState --> GameState : changes state
+PauseState --> GameState
+LevelCompleteState --> GameState
+GameOverState --> GameState
+
+@enduml

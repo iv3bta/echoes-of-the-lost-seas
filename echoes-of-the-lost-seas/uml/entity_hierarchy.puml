@@ -1,0 +1,82 @@
+@startuml
+' Entities - main inheritance hierarchy
+left to right direction
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+
+title Entity Hierarchy
+
+abstract class Entity {
+  #x: float
+  #y: float
+  #width: int
+  #height: int
+  +tick(): void
+  +render(g: Graphics): void
+  +getCollisionBounds(): Rectangle
+  +getBounds(): Rectangle
+}
+
+abstract class LivingEntity {
+  {static} +DEFAULT_HEALTH: int
+  {static} +DEFAULT_SPEED: float
+  #health: int
+  #maxHealth: int
+  #speed: float
+  #xMove: float
+  #yMove: float
+  #falling: boolean
+  +applyGravity(): void
+  +jump(): void
+  +hurt(damage: int): void
+  +heal(amount: int): void
+  +isDead(): boolean
+  +die(): void
+}
+
+class Player {
+  -game: Game
+  -animator: PlayerAnimator
+  -inventory: PlayerInventory
+  -soundController: PlayerSoundController
+  -boundaryHandler: PlayerBoundaryHandler
+  +tick(): void
+  +render(g: Graphics): void
+  +attack(): void
+  +die(): void
+}
+
+abstract class Enemy {
+  #game: Game
+  #alive: boolean
+  #facingRight: boolean
+  #damageCooldown: int
+  +tick(): void
+  +render(g: Graphics, cameraX: int): void
+  +die(): void
+  +canDealDamage(): boolean
+}
+
+class PatrolEnemy
+class FireMonster
+class FrozenGuardian
+class Yeti
+class SpiritBoss
+
+class Npc
+class NpcManager
+
+Entity <|-- LivingEntity
+LivingEntity <|-- Player
+LivingEntity <|-- Enemy
+Enemy <|-- PatrolEnemy
+Enemy <|-- FireMonster
+Enemy <|-- FrozenGuardian
+Enemy <|-- Yeti
+Enemy <|-- SpiritBoss
+
+NpcManager *-- Npc
+Player --> Game
+Enemy --> Game
+
+@enduml

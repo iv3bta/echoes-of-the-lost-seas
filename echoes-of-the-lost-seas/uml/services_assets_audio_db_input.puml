@@ -1,0 +1,105 @@
+@startuml
+' Support services: assets, input, audio, database, window
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+
+title Support Services: Assets, Input, Audio, Database, Window
+
+package "graphics" {
+  class Assets {
+    {static} +Init(): void
+  }
+  class ImageLoader {
+    {static} +LoadImage(path: String): BufferedImage
+  }
+  class SpriteSheet {
+    -sheet: BufferedImage
+    +crop(x: int, y: int, width: int, height: int): BufferedImage
+  }
+}
+
+package "input" {
+  class KeyManager {
+    +up: boolean
+    +down: boolean
+    +left: boolean
+    +right: boolean
+    +jump: boolean
+    +attack: boolean
+    +tick(): void
+  }
+  class MouseManager {
+    -mouseX: int
+    -mouseY: int
+    -leftPressed: boolean
+    +getMouseX(): int
+    +getMouseY(): int
+    +isLeftPressed(): boolean
+  }
+}
+
+package "audio" {
+  class AudioManager {
+    -musicPlayer: MusicPlayer
+    -soundEffectPlayer: SoundEffectPlayer
+    +playMenuMusic(): void
+    +playLevelMusic(): void
+    +toggleMusic(): void
+    +toggleSoundEffects(): void
+    +playPlayerJump(): void
+    +playPlayerMelee(): void
+  }
+  class MusicPlayer {
+    -currentClip: Clip
+    +playMusic(path: String): void
+    +stopMusic(): void
+  }
+  class SoundEffectPlayer {
+    +playSound(path: String): void
+  }
+}
+
+package "database" {
+  class DatabaseManager {
+    {static} +getConnection(): Connection
+    {static} +initDatabase(): void
+  }
+  class SaveGame {
+    -level: int
+    -playerX: float
+    -playerY: float
+    -lives: int
+    -wood: int
+    -rope: int
+    -remainingTime: int
+    -score: int
+  }
+  class SaveGameDAO {
+    +save(saveGame: SaveGame): void
+    +load(): SaveGame
+    +hasSave(): boolean
+  }
+}
+
+package "window" {
+  class GameWindow {
+    -wndFrame: JFrame
+    -canvas: Canvas
+    +BuildGameWindow(): void
+    +GetCanvas(): Canvas
+  }
+}
+
+Assets --> ImageLoader
+Assets --> SpriteSheet
+AudioManager *-- MusicPlayer
+AudioManager *-- SoundEffectPlayer
+SaveGameDAO --> DatabaseManager
+SaveGameDAO --> SaveGame
+KeyManager ..|> KeyListener
+MouseManager ..|> MouseListener
+MouseManager ..|> MouseMotionListener
+
+@enduml
