@@ -1,191 +1,191 @@
 # Echoes of the Lost Seas
 
-**Echoes of the Lost Seas** este un joc 2D platformer realizat în Java, construit pe o arhitectură modulară, cu hărți pe bază de tile-uri, animații pe sprite-uri, sistem de coliziuni, meniuri interactive, inamici, boss fight, audio și salvare locală în SQLite
+**Echoes of the Lost Seas** is a 2D platformer game developed in Java, built on a modular architecture, featuring tile-based maps, sprite animations, a collision system, interactive menus, enemies, a boss fight, audio, and local save support using SQLite.
 
-Jocul îl urmărește pe **Căpitanul Silas Thorne**, un marinar naufragiat în Lost Seas, care trebuie să își recupereze echipajul, să repare nava și să treacă prin insule ostile pentru a ajunge înapoi pe mare.
+The game follows **Captain Silas Thorne**, a shipwrecked sailor lost in the Lost Seas, who must recover his crew, repair his ship, and travel through hostile islands in order to return to the sea.
 
 ---
 
-## Cuprins
+## Table of Contents
 
-- [Descriere generală](#descriere-generală)
-- [Poveste](#poveste)
+- [Overview](#overview)
+- [Story](#story)
 - [Gameplay](#gameplay)
-- [Controale](#controale)
-- [Funcționalități implementate](#funcționalități-implementate)
-- [Niveluri](#niveluri)
-- [Inamici și boss fight](#inamici-și-boss-fight)
-- [Sistem de scor](#sistem-de-scor)
-- [Salvare și încărcare progres](#salvare-și-încărcare-progres)
-- [Arhitectura proiectului](#arhitectura-proiectului)
-- [Design patterns folosite](#design-patterns-folosite)
-- [Structura proiectului](#structura-proiectului)
-- [Documentație](#documentație)
-- [Cerințe](#cerințe)
-- [Rulare proiect](#rulare-proiect)
-- [Diagrame UML](#diagrame-uml)
-- [Autori](#autori)
-- [Licență](#licență)
-- [Bibliografie / resurse](#bibliografie--resurse)
+- [Controls](#controls)
+- [Implemented Features](#implemented-features)
+- [Levels](#levels)
+- [Enemies and Boss Fight](#enemies-and-boss-fight)
+- [Scoring System](#scoring-system)
+- [Saving and Loading Progress](#saving-and-loading-progress)
+- [Project Architecture](#project-architecture)
+- [Design Patterns Used](#design-patterns-used)
+- [Project Structure](#project-structure)
+- [Documentation](#documentation)
+- [Requirements](#requirements)
+- [Running the Project](#running-the-project)
+- [UML Diagrams](#uml-diagrams)
+- [Authors](#authors)
+- [License](#license)
+- [Bibliography / Resources](#bibliography--resources)
 
 ---
 
-## Descriere generală
+## Overview
 
-Proiectul este un platformer 2D side-scroller în care jucătorul controlează un personaj principal, explorează niveluri tematice, evită capcane, colectează resurse, înfruntă inamici și avansează prin poveste.
+The project is a 2D side-scroller platformer in which the player controls a main character, explores themed levels, avoids traps, collects resources, fights enemies, and progresses through the story.
 
-Jocul este implementat în Java, folosind:
+The game is implemented in Java, using:
 
-- `Java AWT` și `Swing` pentru fereastră, canvas și randare;
-- `BufferStrategy` pentru desenare fluidă;
-- fișiere `.csv` exportate din Tiled pentru hărți și layere;
-- sprite sheets și imagini PNG pentru personaje, tile-uri, meniuri și HUD;
-- fișiere `.wav` pentru muzică și efecte sonore;
-- SQLite pentru salvarea progresului;
-- PlantUML pentru documentarea arhitecturii.
+- `Java AWT` and `Swing` for the window, canvas, and rendering;
+- `BufferStrategy` for smooth drawing;
+- `.csv` files exported from Tiled for maps and layers;
+- sprite sheets and PNG images for characters, tiles, menus, and the HUD;
+- `.wav` files for music and sound effects;
+- SQLite for saving progress;
+- PlantUML for architecture documentation.
 
-Rezoluția ferestrei jocului este de **1280x720**, iar game loop-ul urmărește o rulare apropiată de **60 FPS**.
+The game window resolution is **1280x720**, and the game loop aims to run close to **60 FPS**.
 
 ---
 
-## Poveste
+## Story
 
-Dincolo de mările cunoscute există un loc unde vânturile se schimbă fără avertisment, furtunile apar din senin, iar curenții par să aibă propria voință. Marinarii îl numesc **Lost Seas**.
+Beyond the known seas lies a place where the winds change without warning, storms appear out of nowhere, and currents seem to have a will of their own. Sailors call it the **Lost Seas**.
 
-Căpitanul **Silas Thorne** pornește în această zonă periculoasă alături de echipajul său, dar nava este distrusă de o furtună violentă. Silas se trezește pe țărmul unei insule necunoscute, înconjurat de resturi ale corabiei. Echipajul este împrăștiat, iar singura șansă de scăpare este să își regăsească oamenii, să adune resurse și să refacă drumul spre mare.
+Captain **Silas Thorne** sails into this dangerous region with his crew, but his ship is destroyed by a violent storm. Silas wakes up on the shore of an unknown island, surrounded by wreckage from the ship. His crew is scattered, and the only chance of escape is to find his people, gather resources, and make his way back to the sea.
 
-Fiecare nivel reprezintă o insulă diferită din Lost Seas, cu propriul climat, propriile capcane și propriile amenințări.
+Each level represents a different island in the Lost Seas, with its own climate, traps, and threats.
 
 ---
 
 ## Gameplay
 
-Jucătorul controlează personajul principal într-un mediu 2D cu platforme. Obiectivul este traversarea fiecărui nivel și atingerea obiectivului final pentru a debloca următoarea etapă a poveștii.
+The player controls the main character in a 2D platforming environment. The objective is to cross each level and reach the final goal in order to unlock the next stage of the story.
 
-Pe parcurs, jucătorul trebuie să:
+Throughout the game, the player must:
 
-- se deplaseze și să sară peste obstacole;
-- evite capcane precum spike-uri, gheață periculoasă sau lavă;
-- colecteze resurse precum wood și rope;
-- înfrunte inamici;
-- folosească atacul pentru a elimina inamici sau a distruge obiecte;
-- gestioneze timpul rămas pe nivel;
-- salveze progresul când este nevoie;
-- ajungă la finalul fiecărei insule.
+- move and jump over obstacles;
+- avoid traps such as spikes, dangerous ice, and lava;
+- collect resources such as wood and rope;
+- fight enemies;
+- use attacks to defeat enemies or destroy objects;
+- manage the remaining time in each level;
+- save progress when needed;
+- reach the end of each island.
 
 ---
 
-## Controale
+## Controls
 
-| Tastă / input | Acțiune |
+| Key / Input | Action |
 |---|---|
-| `A` sau `←` | Deplasare stânga |
-| `D` sau `→` | Deplasare dreapta |
-| `W` sau `↑` | Săritură |
-| `SPACE` | Atac / slash / interacțiune prin lovire |
-| `ESC` | Pauză / revenire din anumite meniuri |
-| `ENTER` | Continuare în ecranele de poveste |
-| `Mouse` | Navigare în meniuri și apăsare butoane |
+| `A` or `←` | Move left |
+| `D` or `→` | Move right |
+| `W` or `↑` | Jump |
+| `SPACE` | Attack / slash / interact by hitting |
+| `ESC` | Pause / return from certain menus |
+| `ENTER` | Continue through story screens |
+| `Mouse` | Navigate menus and press buttons |
 
 ---
 
-## Funcționalități implementate
+## Implemented Features
 
-- fereastră de joc fixă, `1280x720`;
-- game loop cu update și draw separate;
-- randare cu `Canvas` și `BufferStrategy`;
-- meniu principal cu butoane interactive;
-- meniu de selectare nivel;
-- ecrane de poveste între niveluri;
-- meniu de opțiuni pentru muzică și sunete;
-- meniu de pauză cu resume, replay, save și home;
-- ecran de Game Over;
-- ecran de Level Complete cu scor și stele;
-- 4 niveluri încărcate din fișiere CSV;
-- sistem de tile-uri solide, colectabile și periculoase;
-- coliziuni cu harta;
-- ramp collision pentru zone înclinate;
-- cameră care urmărește playerul;
-- efect de camera shake;
-- player animat cu stări precum idle, run, jump, slash, hurt și die;
-- sistem de vieți: 3 vieți pentru nivelurile 1-2 și 5 vieți pentru nivelurile 3-4;
-- invulnerabilitate temporară după damage;
-- knockback după lovire;
-- colectare automată pentru resurse;
-- HUD cu timp, vieți, resurse și cheie;
-- timer pentru nivelurile 1-3;
-- nivelul 4 fără timer, concentrat pe boss fight;
-- inamici cu AI de patrulare și atac;
-- proiectile pentru anumiți inamici;
-- boss final în două faze;
-- sistem de salvare și încărcare progres prin SQLite;
-- sistem audio pentru muzică de meniu, muzică de nivel și efecte sonore;
-- diagrame UML pentru documentarea arhitecturii.
+- fixed game window, `1280x720`;
+- game loop with separate update and draw logic;
+- rendering using `Canvas` and `BufferStrategy`;
+- main menu with interactive buttons;
+- level selection menu;
+- story screens between levels;
+- options menu for music and sound effects;
+- pause menu with resume, replay, save, and home options;
+- Game Over screen;
+- Level Complete screen with score and stars;
+- 4 levels loaded from CSV files;
+- system for solid, collectible, and dangerous tiles;
+- map collision system;
+- ramp collision for sloped areas;
+- camera that follows the player;
+- camera shake effect;
+- animated player with states such as idle, run, jump, slash, hurt, and die;
+- life system: 3 lives for levels 1-2 and 5 lives for levels 3-4;
+- temporary invulnerability after taking damage;
+- knockback after being hit;
+- automatic resource collection;
+- HUD with time, lives, resources, and key status;
+- timer for levels 1-3;
+- level 4 has no timer and focuses on the boss fight;
+- enemies with patrol and attack AI;
+- projectiles for certain enemies;
+- final boss with two phases;
+- saving and loading progress using SQLite;
+- audio system for menu music, level music, and sound effects;
+- UML diagrams for architecture documentation.
 
 ---
 
-## Niveluri
+## Levels
 
 ### Level 1 — First Landfall
 
-Prima insulă după naufragiu. Nivelul introduce mecanicile de bază: deplasare, săritură, colectare de resurse și evitarea capcanelor.
+The first island after the shipwreck. This level introduces the basic mechanics: movement, jumping, resource collection, and trap avoidance.
 
-Elemente importante:
+Important elements:
 
 - wood;
 - rope;
-- spike-uri;
-- flag de final;
-- NPC carpenter;
-- resurse necesare pentru repararea navei.
+- spikes;
+- final flag;
+- carpenter NPC;
+- resources required to repair the ship.
 
 ### Level 2 — Frostbite Isle
 
-Insulă înghețată, cu obstacole specifice zonei de gheață și inamici mai agresivi.
+A frozen island with ice-specific obstacles and more aggressive enemies.
 
-Elemente importante:
+Important elements:
 
-- ice spike;
+- ice spikes;
 - ice flag;
-- decor de gheață;
-- inamici de tip Yeti;
-- inamic Frozen Guardian;
-- NPC-uri pentru membrii echipajului.
+- ice-themed decoration;
+- Yeti enemies;
+- Frozen Guardian enemy;
+- NPCs representing crew members.
 
 ### Level 3 — Ember Forge
 
-Insulă vulcanică, cu lavă și inamici de foc. Pentru a avansa către nivelul 4, jucătorul trebuie să găsească cheia.
+A volcanic island with lava and fire enemies. In order to advance to level 4, the player must find the key.
 
-Elemente importante:
+Important elements:
 
-- lavă;
+- lava;
 - fire flag;
 - Fire Monster;
-- obiecte breakable;
-- sistem de cheie;
-- 3 urne care trebuie distruse pentru obținerea cheii;
-- trecerea către nivelul 4 este blocată dacă cheia nu a fost colectată.
+- breakable objects;
+- key system;
+- 3 urns that must be destroyed to obtain the key;
+- access to level 4 is blocked if the key has not been collected.
 
 ### Level 4 — Ruined Castle
 
-Ultimul nivel al jocului. Are tematică de castel ruinat și introduce confruntarea finală.
+The final level of the game. It has a ruined castle theme and introduces the final confrontation.
 
-Elemente importante:
+Important elements:
 
-- spike-uri;
+- spikes;
 - chest layer;
-- zonă de boss fight;
+- boss fight area;
 - Spirit Boss;
-- boss fight în două faze;
-- finalul poveștii după înfrângerea boss-ului.
+- two-phase boss fight;
+- story ending after defeating the boss.
 
 ---
 
-## Inamici și boss fight
+## Enemies and Boss Fight
 
-Jocul folosește un sistem de inamici creat prin `EnemyFactory`, pe baza enum-ului `EnemyType`.
+The game uses an enemy system created through `EnemyFactory`, based on the `EnemyType` enum.
 
-Tipuri de inamici implementați:
+Implemented enemy types:
 
 - `FireMonster`;
 - `Yeti`;
@@ -194,308 +194,38 @@ Tipuri de inamici implementați:
 
 ### Fire Monster
 
-Apare în nivelul 3 și patrulează zonele vulcanice. Poate provoca damage la contact și folosește animații dedicate.
+Appears in level 3 and patrols volcanic areas. It can deal contact damage and uses dedicated animations.
 
 ### Yeti
 
-Apare în nivelul 2 și funcționează ca inamic de patrulare în zona de gheață.
+Appears in level 2 and works as a patrol enemy in the ice area.
 
 ### Frozen Guardian
 
-Apare tot în nivelul 2 și reprezintă un inamic mai periculos, specific zonei înghețate.
+Also appears in level 2 and represents a more dangerous enemy specific to the frozen area.
 
 ### Spirit Boss
 
-Boss-ul final apare în nivelul 4. Lupta este gestionată de `SpiritBossFightController` și are două faze:
+The final boss appears in level 4. The fight is managed by `SpiritBossFightController` and has two phases:
 
-1. faza de apariție și atac inițial;
-2. faza finală, în arena boss-ului.
+1. the appearance and initial attack phase;
+2. the final phase inside the boss arena.
 
-În timpul luptei, arena se blochează, boss-ul are bară de viață în HUD, iar jucătorul trebuie să supraviețuiască atacurilor până la finalizarea confruntării.
+During the fight, the arena is locked, the boss has a health bar in the HUD, and the player must survive its attacks until the confrontation is completed.
 
 ---
 
-## Sistem de scor
+## Scoring System
 
-Scorul se calculează în funcție de timpul rămas la finalul nivelului.
+The score is calculated based on the time remaining at the end of the level.
 
-| Timp rămas | Bază scor | Stele |
+| Remaining Time | Base Score | Stars |
 |---|---:|---:|
-| sub 30 secunde | 500 puncte | 1 stea |
-| între 30 și 59 secunde | 1000 puncte | 2 stele |
-| minimum 60 secunde | 2000 puncte | 3 stele |
+| under 30 seconds | 500 points | 1 star |
+| between 30 and 59 seconds | 1000 points | 2 stars |
+| at least 60 seconds | 2000 points | 3 stars |
 
-La scorul de bază se adaugă bonusul:
-
-```text
-scor final = scor de bază + timp_rămas * 10
-```
-
-Exemplu: dacă jucătorul termină nivelul cu 75 de secunde rămase, primește 2000 puncte de bază + 750 puncte bonus.
-
----
-
-## Salvare și încărcare progres
-
-Proiectul include salvare locală folosind SQLite.
-
-Clase relevante:
-
-- `DatabaseManager` — inițializează baza de date și conexiunea SQLite;
-- `SaveGame` — modelul datelor salvate;
-- `SaveGameDAO` — operații de salvare, încărcare și verificare existență save.
-
-Date salvate:
-
-- nivelul curent;
-- poziția playerului;
-- numărul de vieți;
-- cantitatea de wood;
-- cantitatea de rope;
-- timpul rămas;
-- scorul.
-
-Salvarea se face local în fișierul:
+The following bonus is added to the base score:
 
 ```text
-game_save.db
-```
-
-Fișierul `game_save.db` este generat automat la rularea jocului și nu este păstrat în repository, deoarece reprezintă progres local al utilizatorului.
-
-Butonul **SAVE** din meniul de pauză salvează progresul curent, iar butonul **CONTINUE** din meniul principal încearcă să încarce ultima salvare.
-
----
-
-## Arhitectura proiectului
-
-Proiectul este separat pe pachete, fiecare având o responsabilitate clară.
-
-```text
-src/PaooGame/
-├── audio/          # Muzică și efecte sonore
-├── camera/         # Camera jocului și urmărirea playerului
-├── core/           # Game loop, stări, tranziții și logica centrală
-├── database/       # SQLite, salvare și încărcare progres
-├── entity/         # Entități, player, NPC-uri și inamici
-├── graphics/       # Assets, încărcare imagini și sprite sheet-uri
-├── input/          # Tastatură și mouse
-├── level/          # Configurații de nivel, spawn-uri și ramp config
-├── map/            # Hărți, layere CSV și randare tile-based
-├── tile/           # Tile-uri solide, colectabile și damage tiles
-├── ui/             # Meniuri, butoane, HUD, Game Over, Level Complete
-├── window/         # Fereastra jocului
-└── Main.java       # Entry point-ul aplicației
-```
-
-Fluxul principal al jocului este controlat de clasa `Game`, care:
-
-- inițializează fereastra;
-- încarcă assets;
-- pornește muzica;
-- gestionează input-ul;
-- schimbă stările jocului;
-- pornește nivelurile;
-- actualizează playerul, inamicii, NPC-urile și camera;
-- desenează jocul;
-- salvează și încarcă progresul.
-
----
-
-## Design patterns folosite
-
-### State Pattern
-
-Sistemul de stări este folosit pentru separarea ecranelor și logicii de joc.
-
-Clase relevante:
-
-- `GameState`;
-- `State`;
-- `AbstractState`;
-- `MainMenuState`;
-- `LevelSelectState`;
-- `StoryState`;
-- `PlayingState`;
-- `PauseState`;
-- `LevelCompleteState`;
-- `GameOverState`;
-- `OptionsState`.
-
-Acest pattern permite ca fiecare ecran să aibă propria logică de update și draw, fără să aglomereze clasa principală.
-
-### Factory Pattern
-
-`EnemyFactory` creează inamici pe baza valorilor din `EnemyType`.
-
-Avantajul este că logica de creare a inamicilor este centralizată, iar adăugarea unui nou inamic devine mai simplă.
-
-### Flyweight Pattern
-
-Sistemul de tile-uri reutilizează obiecte statice în loc să creeze un obiect nou pentru fiecare poziție din hartă.
-
-Harta păstrează identificatori numerici în matrici `int[][]`, iar randarea folosește acei identificatori pentru a alege tile-ul corect.
-
-### Gestiune centralizată a resurselor
-
-Clasa `Assets` gestionează centralizat imaginile, sprite-urile, tile set-urile și interfața grafică. Astfel, resursele sunt încărcate și refolosite fără duplicări inutile.
-
----
-
-## Structura proiectului
-
-```text
-.
-├── src/                         # Cod sursă Java
-├── res/                         # Resurse grafice, audio și hărți CSV
-├── lib/                         # Biblioteci externe
-│   └── sqlite-jdbc-3.53.1.0.jar
-├── uml/                         # Diagrame PlantUML și SVG
-├── docs/                        # Documentația proiectului
-│   └── 1211A_Iventa_Gaina_Ochiana.docx
-├── ASSET_CREDITS.md             # Credite și note pentru resurse third-party
-├── LICENSE                      # Licența MIT pentru codul sursă
-├── .gitignore                   # Fișiere și foldere ignorate de Git
-└── README.md                    # Prezentarea proiectului
-```
-
----
-
-## Documentație
-
-Documentația completă a proiectului se află în folderul `docs/`.
-
-Fișier inclus:
-
-```text
-docs/
-└── 1211A_Iventa_Gaina_Ochiana.docx
-```
-
-Documentația conține detalii despre cerințele proiectului, arhitectura aplicației, funcționalitățile implementate, diagramele UML și explicații suplimentare despre modul de realizare al jocului.
-
----
-
-## Cerințe
-
-Pentru rulare sunt necesare:
-
-- Java JDK 15 sau mai nou;
-- IntelliJ IDEA / VS Code / alt IDE Java;
-- biblioteca SQLite JDBC inclusă în folderul `lib/`;
-- resursele din folderul `res/`, păstrate în aceeași structură.
-
-Proiectul folosește text blocks Java (`""" ... """`), deci o versiune mai veche de Java poate produce erori de compilare.
-
----
-
-## Rulare proiect
-
-### Varianta recomandată: IntelliJ IDEA
-
-1. Deschide folderul proiectului în IntelliJ IDEA.
-2. Verifică dacă SDK-ul proiectului este setat la JDK 15+.
-3. Adaugă biblioteca SQLite JDBC la dependencies, dacă IDE-ul nu o detectează automat:
-
-```text
-lib/sqlite-jdbc-3.53.1.0.jar
-```
-
-4. Rulează clasa:
-
-```text
-PaooGame.Main
-```
-
-### Rulare din terminal
-
-Din rădăcina proiectului:
-
-```bash
-mkdir out
-javac -encoding UTF-8 -cp "lib/sqlite-jdbc-3.53.1.0.jar" -d out $(find src -name "*.java")
-java -cp "out:lib/sqlite-jdbc-3.53.1.0.jar" PaooGame.Main
-```
-
-Pe Windows, separatorul de classpath este `;`, deci comanda de rulare devine:
-
-```bat
-java -cp "out;lib\sqlite-jdbc-3.53.1.0.jar" PaooGame.Main
-```
-
----
-
-## Diagrame UML
-
-Folderul `uml/` conține diagrame PlantUML și variante SVG pentru principalele sisteme ale proiectului.
-
-Diagrame incluse:
-
-```text
-uml/
-├── main_architecture.puml
-├── core_state_machine.puml
-├── entity_hierarchy.puml
-├── player_system.puml
-├── enemy_system.puml
-├── level_map_tile_system.puml
-├── ui_menus.puml
-└── services_assets_audio_db_input.puml
-```
-
-Pentru vizualizare locală se recomandă:
-
-- Visual Studio Code;
-- extensia PlantUML;
-- Graphviz instalat în sistem.
-
-Preview în VS Code:
-
-```text
-Alt + D
-```
-
-sau din Command Palette:
-
-```text
-PlantUML: Preview Current Diagram
-```
-
----
-
-## Autori
-
-Proiect realizat de:
-
-- **Ivența Rareș**
-- **Găină Oana-Georgiana**
-- **Ochiană Parascheva-Sabrina**
-
-Grupa: **1211A**
-
----
-
-## Licență
-
-Codul sursă și documentația originală ale proiectului sunt distribuite sub licența MIT. Vezi fișierul [`LICENSE`](LICENSE).
-
-Resursele third-party precum imagini, sprite-uri, iconițe, sunete, fonturi și alte asset-uri rămân sub licențele lor originale și nu sunt relicențiate prin acest repository. Vezi [`ASSET_CREDITS.md`](ASSET_CREDITS.md).
-
-Fișierul `game_save.db` este generat local la rulare și nu trebuie urcat în repository.
-
----
-
-## Bibliografie / resurse
-
-Resurse folosite pentru grafică, sprite-uri, inspirație vizuală și editare:
-
-- Freepik
-- Kenney
-- Flaticon
-- OpenGameArt
-- itch.io
-- Pinterest
-- Photopea
-- Universal LPC Spritesheet Character Generator
-
-Pentru detalii despre folosirea resurselor third-party, vezi [`ASSET_CREDITS.md`](ASSET_CREDITS.md).
+final score = base score + remaining_time * 10
